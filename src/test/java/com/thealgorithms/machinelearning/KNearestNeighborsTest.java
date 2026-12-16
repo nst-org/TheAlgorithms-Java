@@ -172,6 +172,9 @@ class KNearestNeighborsTest {
         assertThrows(IllegalArgumentException.class, () -> knn.predict(new double[] {1.5, 1.5, 1.5}));
     }
 
+    // The query point (1, 1) is the same distance from all four training points.
+    // With k = 4, all four vote: label 0 gets two votes and label 1 gets two votes.
+    // On a tie, predict() chooses the smaller label, so the result is 0.
     @Test
     void tieBreakReturnsSmallerLabel() {
         double[][] features = {{0, 0}, {0, 2}, {2, 0}, {2, 2}};
@@ -184,6 +187,9 @@ class KNearestNeighborsTest {
         assertEquals(0, knn.predict(new double[] {1, 1}));
     }
 
+    // Same tie as above with the labels swapped to {1, 0, 1, 0}.
+    // The votes are still two each, and the smaller label (0) still wins,
+    // because the tie-break compares label values, not the order of the data.
     @Test
     void tieBreakKeepsCurrentWinnerWhenLabelIsGreater() {
         double[][] features = {{0, 0}, {0, 2}, {2, 0}, {2, 2}};
