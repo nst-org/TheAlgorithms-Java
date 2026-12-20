@@ -143,4 +143,26 @@ public class DisjointSetUnionBySizeTest {
         dsu.unionSets(emptyNode, nullNode);
         assertEquals(dsu.findSet(emptyNode), dsu.findSet(nullNode));
     }
+
+    @Test
+    public void testUnionBySizeAttachesSmallerTreeUnderLarger() {
+        DisjointSetUnionBySize<Integer> dsu = new DisjointSetUnionBySize<>();
+        DisjointSetUnionBySize.Node<Integer> small = dsu.makeSet(1);   // size 1
+        DisjointSetUnionBySize.Node<Integer> large = dsu.makeSet(2);   // size 1
+        DisjointSetUnionBySize.Node<Integer> extra = dsu.makeSet(3);   // size 1
+
+        // Build a larger tree rooted at `large`: {2, 3} has size 2
+        dsu.unionSets(large, extra);
+        DisjointSetUnionBySize.Node<Integer> largeRoot = dsu.findSet(large);
+        assertEquals(2, largeRoot.size);
+
+        // Union the smaller tree {1} into the larger tree {2, 3}.
+        // Union by size attaches the smaller root under the larger root.
+        dsu.unionSets(small, large);
+
+        DisjointSetUnionBySize.Node<Integer> root = dsu.findSet(small);
+        assertEquals(largeRoot, root);
+        assertEquals(largeRoot, dsu.findSet(extra));
+        assertEquals(3, root.size);
+    }
 }
