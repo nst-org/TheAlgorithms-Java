@@ -15,6 +15,9 @@ public final class LCA {
 
         // v is the number of vertices and e is the number of edges
         int v = SCANNER.nextInt();
+        if (v <= 0) {
+            throw new IllegalArgumentException("Number of vertices must be positive");
+        }
         int e = v - 1;
 
         for (int i = 0; i < v; i++) {
