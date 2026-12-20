@@ -77,4 +77,15 @@ class VigenereTest {
         assertEquals("ZINCS", encryptedText);
         assertEquals(text, decryptedText);
     }
+
+    @Test
+    void testNonAsciiLettersArePreserved() {
+        String text = "Café";
+        String key = "key";
+
+        String encryptedText = vigenere.encrypt(text, key);
+        // 'é' is not an ASCII letter, so it must pass through unchanged
+        assertEquals("é", encryptedText.substring(3));
+        assertEquals(text, vigenere.decrypt(encryptedText, key));
+    }
 }
