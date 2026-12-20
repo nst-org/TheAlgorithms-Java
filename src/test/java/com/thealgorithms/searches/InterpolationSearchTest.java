@@ -73,8 +73,8 @@ class InterpolationSearchTest {
     void testInterpolationSearchLargeUniformArray() {
         InterpolationSearch interpolationSearch = new InterpolationSearch();
         int[] array = IntStream.range(0, 10000).map(i -> i * 2).toArray(); // Array from 0 to 19998, step 2
-        int key = 9998; // Last even number in the array
-        assertEquals(4999, interpolationSearch.find(array, key), "The index of the last element should be 4999.");
+        int key = 9998; // Even number at index 4999
+        assertEquals(4999, interpolationSearch.find(array, key), "The index of the found element should be 4999.");
     }
 
     /**
