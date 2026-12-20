@@ -32,8 +32,8 @@ class UpperBoundTest {
         int key = sortedArray[sortedArray.length - 1] + 1; // Test with a key larger than max element
         int index = upperBound.find(sortedArray, key);
 
-        // The upper bound should be equal to the length of the array
-        assertEquals(sortedArray.length - 1, index, "Upper bound for a larger key should be the size of the array.");
+        // The upper bound should be equal to the last index of array
+        assertEquals(sortedArray.length - 1, index, "Upper bound for a larger key should be the last index of array");
     }
 
     @Test
@@ -80,7 +80,7 @@ class UpperBoundTest {
         int key = sortedArray[sortedArray.length - 1] + 1; // Test with a key higher than maximum element
         int index = upperBound.find(sortedArray, key);
 
-        assertEquals(sortedArray.length - 1, index, "Upper bound for a key higher than maximum should be the size of the array.");
+        assertEquals(sortedArray.length - 1, index, "Upper bound for a key higher than maximum should be the last index of array.");
     }
 
     @Test
