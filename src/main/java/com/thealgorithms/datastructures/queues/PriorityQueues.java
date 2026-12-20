@@ -9,6 +9,9 @@ package com.thealgorithms.datastructures.queues;
  * give numbers that are bigger, a higher priority. Queues in theory have no
  * fixed size but when using an array implementation it does.
  * <p>
+ * For example, after inserting 2 and then 5, peek() returns 5.
+ * Calling remove() removes 5, leaving 2 as the highest-priority element.
+ * <p>
  * Additional contributions made by: PuneetTri(https://github.com/PuneetTri)
  */
 class PriorityQueue {
