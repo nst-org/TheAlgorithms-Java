@@ -52,7 +52,7 @@ public class Vigenere {
         int j = 0;
         for (int i = 0; i < message.length(); i++) {
             char c = message.charAt(i);
-            if (Character.isLetter(c)) {
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
                 if (Character.isUpperCase(c)) {
                     result.append((char) ((c + key.toUpperCase().charAt(j) - 2 * 'A') % 26 + 'A'));
                 } else {
@@ -90,7 +90,7 @@ public class Vigenere {
         int j = 0;
         for (int i = 0; i < message.length(); i++) {
             char c = message.charAt(i);
-            if (Character.isLetter(c)) {
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
                 if (Character.isUpperCase(c)) {
                     result.append((char) ('Z' - (25 - (c - key.toUpperCase().charAt(j))) % 26));
                 } else {
