@@ -152,7 +152,7 @@ class LIFOCacheTest {
     }
 
     @Test
-    void testTtlZeroThrowsIllegalArgumentException() {
+    void testNegativeDefaultTtlThrowsIllegalArgumentException() {
         Executable exec = () -> new LIFOCache.Builder<String, String>(3).defaultTTL(-1).build();
         Assertions.assertThrows(IllegalArgumentException.class, exec);
     }
