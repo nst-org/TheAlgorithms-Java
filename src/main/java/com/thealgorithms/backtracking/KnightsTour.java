@@ -41,10 +41,14 @@ public final class KnightsTour {
     // Total number of cells the knight needs to visit
     static int total;
 
-    /**
+        /**
      * Resets the chess board to its initial state.
-     * Initializes the grid with boundary cells marked as -1 and internal cells as 0.
-     * Sets the total number of cells the knight needs to visit.
+     * The 12x12 grid contains an 8x8 playable chessboard surrounded
+     * by a two-cell border because a knight can move up to two squares
+     * in either direction along an axis.
+     * Boundary cells are marked as -1 to prevent invalid moves,
+     * while unvisited playable cells are marked as 0.
+     * The knight must visit all 64 playable cells exactly once.
      */
     public static void resetBoard() {
         grid = new int[BASE][BASE];
